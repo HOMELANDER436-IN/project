@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECcanteen - Welcome</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/welcome-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="welcome-page">
+    <div class="welcome-container">
+        <div class="welcome-header">
+            <h1>🍽️ CECcanteen</h1>
+            <p>College Canteen Management System</p>
+        </div>
+        
+        <div class="login-sections">
+            <!-- Student Login - Left Side -->
+            <div class="login-section student-section">
+                <div class="section-header">
+                    <h2>👨‍🎓 Student Login</h2>
+                    <p>Order your favorite food</p>
+                </div>
+                <form id="studentLoginForm" class="login-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <button type="submit" class="login-btn student-btn">🚀 Login / Register</button>
+                </form>
+            </div>
+            
+            <!-- Admin Login - Right Side -->
+            <div class="login-section admin-section">
+                <div class="section-header">
+                    <h2>👨‍💼 Admin Login</h2>
+                    <p>Manage orders and menu</p>
+                </div>
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <input type="email" id="adminEmail" name="adminEmail" placeholder="Admin Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="adminPassword" name="adminPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn admin-btn">🔐 Login</button>
+                    <div class="demo-credentials">
+                        <p><strong>Demo:</strong> admin@ceccanteen.com / admin123</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="credits">
+            <p>📝 Submitted by</p>
+            <p>👩‍💻 Anna Raju (Roll no 21)</p>
+            <p>👩‍💻 Arsha Das (Roll no 23)</p>
+            <p>👩‍💻 Bagya N R (Roll no 27)</p>
+            <p>👩‍💻 Bavya Krishna (Roll no 28)</p>
+        </div>
+    </div>
+    
+    <script src="/js/welcome.js"></script>
+</body>
+</html>

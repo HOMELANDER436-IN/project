@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECcanteen - Menu</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="menu-page">
+    <header class="header">
+        <div class="container">
+            <h1>🍽️ CECcanteen</h1>
+            <div class="header-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <span class="cart-count" id="cartCount">0</span>
+                    🛒
+                </div>
+                <a href="/orders" class="orders-link">📋 My Orders</a>
+                <a href="/" class="logout-link">🚪 Logout</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+            <h2>🍽️ Today's Menu</h2>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">🍽️ All Items</button>
+                <button class="category-btn" data-category="Main Course">🍛 Main Course</button>
+                <button class="category-btn" data-category="Snacks">🍔 Snacks</button>
+                <button class="category-btn" data-category="Beverages">🥤 Beverages</button>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <% menuItems.forEach(function(item) { %>
+                <div class="menu-item" data-category="<%= item.category %>">
+                    <div class="item-image">
+                        <div class="placeholder-image">🍽️</div>
+                    </div>
+                    <div class="item-details">
+                        <h3><%= item.name %></h3>
+                        <p class="item-category"><%= item.category %></p>
+                        <p class="item-description"><%= item.description || 'Delicious food item' %></p>
+                        <div class="item-price">💰 ₹<%= item.price %></div>
+                        <div class="item-controls">
+                            <button class="quantity-btn minus" onclick="updateQuantity(<%= item.id %>, -1)">-</button>
+                            <span class="quantity" id="qty-<%= item.id %>">0</span>
+                            <button class="quantity-btn plus" onclick="updateQuantity(<%= item.id %>, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>💰 Total: ₹<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="showCheckoutForm()">📝 Place Order</button>
+        </div>
+    </div>
+    
+    <!-- Simplified Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Quick Order</h3>
+                <button class="close-modal" onclick="closeCheckoutModal()">×</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>🎫 Token Number</label>
+                    <input type="text" id="tokenNumber" placeholder="Enter your token number" required>
+                </div>
+                <div class="form-group">
+                    <label>⏰ Preferred Time</label>
+                    <select id="preferredTime" required>
+                        <option value="ASAP">🚀 ASAP</option>
+                        <option value="30min">⏰ 30 minutes</option>
+                        <option value="1hour">⏰ 1 hour</option>
+                        <option value="2hours">⏰ 2 hours</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>💳 Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="Cash">💵 Cash on Delivery</option>
+                        <option value="Online">💳 Online Payment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📝 Special Instructions</label>
+                    <textarea id="specialInstructions" rows="2" placeholder="Any special requests..."></textarea>
+                </div>
+                <div class="order-summary">
+                    <h4>📋 Order Summary</h4>
+                    <div id="orderSummaryItems"></div>
+                    <div class="order-total">
+                        <strong>💰 Total: ₹<span id="orderTotal">0</span></strong>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeCheckoutModal()">❌ Cancel</button>
+                    <button type="submit" class="btn-primary">✅ Confirm Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Bill/Receipt Modal -->
+    <div class="modal" id="billModal">
+        <div class="modal-content bill-content">
+            <div class="modal-header">
+                <h3>🧾 Order Receipt</h3>
+                <button class="close-modal" onclick="closeBillModal()">×</button>
+            </div>
+            <div class="bill-details">
+                <div class="bill-header">
+                    <h2>🍽️ CECcanteen</h2>
+                    <p>College Canteen Management System</p>
+                    <p>Order #<span id="billOrderId"></span></p>
+                    <p>Date: <span id="billDate"></span></p>
+                </div>
+                <div class="bill-items" id="billItems">
+                    <!-- Bill items will be populated -->
+                </div>
+                <div class="bill-total">
+                    <strong>Total: ₹<span id="billTotal"></span></strong>
+                </div>
+                <div class="payment-section">
+                    <h4>💳 Payment Details</h4>
+                    <p>Method: <span id="billPaymentMethod"></span></p>
+                    <div id="paymentAction">
+                        <!-- Payment action will be shown based on method -->
+                    </div>
+                </div>
+                <div class="bill-footer">
+                    <button class="btn-primary" onclick="confirmPayment()">✅ Confirm Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/menu.js"></script>
+</body>
+</html>

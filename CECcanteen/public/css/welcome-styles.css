@@ -1,0 +1,299 @@
+/* Enhanced Welcome Page Styles */
+.welcome-page {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+
+.welcome-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.welcome-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.welcome-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.login-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.login-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.login-section:hover {
+    transform: translateY(-5px);
+}
+
+.student-section {
+    border-left: 5px solid #3498db;
+}
+
+.admin-section {
+    border-left: 5px solid #e74c3c;
+}
+
+.section-header h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: #7f8c8d;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.student-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.student-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #2980b9, #1f618d);
+}
+
+.admin-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.admin-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+.demo-credentials {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.credits {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.credits p {
+    margin: 2px 0;
+}
+
+/* Bill Modal Styles */
+.bill-content {
+    max-width: 500px;
+    width: 90%;
+}
+
+.bill-details {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bill-header {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.bill-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+}
+
+.bill-header p {
+    margin: 5px 0;
+    opacity: 0.9;
+}
+
+.bill-items {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.bill-item:last-child {
+    border-bottom: none;
+}
+
+.bill-total {
+    padding: 20px;
+    background: #f8f9fa;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.payment-section {
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.payment-section h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.payment-action {
+    margin-top: 15px;
+    padding: 15px;
+    background: #e8f4fd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.pay-now-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.cash-confirm {
+    background: #f39c12;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.bill-footer {
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-sections {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .welcome-header h1 {
+        font-size: 2rem;
+    }
+    
+    .login-section {
+        padding: 30px 20px;
+    }
+    
+    .credits {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        text-align: center;
+        margin-top: 20px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-container {
+        padding: 10px;
+    }
+    
+    .login-section {
+        padding: 20px 15px;
+    }
+    
+    .welcome-header h1 {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECcanteen - My Orders</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .orders-page {
+            background: linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .orders-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .orders-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .orders-header h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .orders-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .order-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .order-id {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .order-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .order-items {
+            margin: 15px 0;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .order-items strong {
+            color: #2c3e50;
+        }
+        
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .order-total {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #27ae60;
+        }
+        
+        .order-status {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-preparing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .no-orders {
+            background: rgba(255,255,255,0.95);
+            text-align: center;
+            padding: 60px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .no-orders-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        
+        .no-orders h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .no-orders p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .back-to-menu {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-menu:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .order-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="orders-page">
+    <header class="header">
+        <div class="container">
+            <h1>🍽️ CECcanteen</h1>
+            <div class="header-actions">
+                <a href="/menu" class="orders-link">🍽️ Menu</a>
+                <a href="/" class="logout-link">🚪 Logout</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="orders-container">
+        <div class="orders-header">
+            <h2>📋 My Orders</h2>
+            <p>Track all your food orders here</p>
+        </div>
+        
+        <% if (orders && orders.length > 0) { %>
+            <% orders.forEach(function(order) { %>
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">🎫 Order #<%= order.id %></div>
+                            <div class="order-date">📅 <%= new Date(order.order_date).toLocaleString() %></div>
+                        </div>
+                        <div class="order-status status-<%= order.status.toLowerCase() %>">
+                            <%= order.status %>
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        <strong>🍽️ Items:</strong> <%= order.items || 'No items' %>
+                    </div>
+                    
+                    <% if (order.notes) { %>
+                        <div class="order-items">
+                            <strong>📝 Details:</strong> <%= order.notes %>
+                        </div>
+                    <% } %>
+                    
+                    <div class="order-footer">
+                        <div class="order-total">💰 Total: ₹<%= order.total_amount %></div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div class="no-orders">
+                <div class="no-orders-icon">🛒</div>
+                <h3>No Orders Yet</h3>
+                <p>You haven't placed any orders yet. Start exploring our delicious menu!</p>
+                <a href="/menu" class="back-to-menu">🍽️ Browse Menu</a>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>
